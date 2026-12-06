@@ -1,0 +1,47 @@
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: test_db
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - gestion-network
+
+  backend:
+    image: gestion-backend:latest
+    container_name: gestion-backend
+    ports:
+      - "8084:8080"
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    networks:
+      - gestion-network
+
+  frontend:
+    image: gestion-frontend:latest
+    container_name: gestion-frontend
+    ports:
+      - "8083:80"
+    depends_on:
+      - backend
+    networks:
+      - gestion-network
+
+volumes:
+  mysql-data:
+
+networks:
+  gestion-network:
+    driver: bridge
+
