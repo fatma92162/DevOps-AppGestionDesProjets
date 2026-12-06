@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -6,7 +5,26 @@ pipeline {
         stage('Build Backend') {
             steps {
                 dir('backend') {
+                    sh 'mvn clean package -DskipTests'
                     sh 'docker build -t gestion-backend:latest .'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarQubeScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=DevOps-AppGestionDesProjets \
+                            -Dsonar.projectName=DevOps-AppGestionDesProjets \
+                            -Dsonar.sources=backend/src \
+                            -Dsonar.java.binaries=backend/target/classes
+                        """
+                    }
                 }
             }
         }
@@ -26,4 +44,3 @@ pipeline {
         }
     }
 }
-
