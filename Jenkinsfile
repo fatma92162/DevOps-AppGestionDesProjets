@@ -1,15 +1,8 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Recuperation du projet GitHub'
-                git branch: 'main',
-                    url: 'https://github.com/Alaa-Rami/DevOps-AppGestionDesProjets.git'
-            }
-        }
-
         stage('Build Backend') {
             steps {
                 dir('backend') {
@@ -28,8 +21,9 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sh 'docker compose up -d'
+                sh 'docker compose -p devops-appgestiondesprojets up -d'
             }
         }
     }
 }
+
