@@ -1,20 +1,3 @@
-pipeline {
-    agent any
-
-    stages {
-        stage('Build Backend') {
-            steps {
-                dir('backend') {
-                    sh 'mvn clean package -DskipTests'
-                    sh 'docker build -t gestion-backend:latest .'
-                }
-            }
-        }
-
-        stage('SonarQube Analysis') {
-            steps {
-                script {
-                    def scannerHome = tool 'SonarQubeScanner'
 
 pipeline {
     agent any
