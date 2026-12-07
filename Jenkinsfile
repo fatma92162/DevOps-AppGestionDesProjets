@@ -3,6 +3,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Build Backend') {
             steps {
                 dir('backend') {
@@ -19,12 +20,13 @@ pipeline {
 
                     withSonarQubeEnv('SonarQube') {
                         sh """
+                            export SONAR_TOKEN="\\$SONAR_AUTH_TOKEN"
+
                             ${scannerHome}/bin/sonar-scanner \
                             -Dsonar.projectKey=DevOps-AppGestionDesProjets \
                             -Dsonar.projectName=DevOps-AppGestionDesProjets \
                             -Dsonar.sources=backend/src \
-                            -Dsonar.java.binaries=backend/target/classes \
-                            -Dsonar.token=\${SONAR_AUTH_TOKEN}
+                            -Dsonar.java.binaries=backend/target/classes
                         """
                     }
                 }
