@@ -20,9 +20,8 @@ pipeline {
 
                     withSonarQubeEnv('SonarQube') {
                         sh """
-                             export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
- set +x
-curl -sS -u "\$SONAR_AUTH_TOKEN:" http://localhost:9000/api/authentication/validate
+                            export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
+
                             ${scannerHome}/bin/sonar-scanner \
                             -Dsonar.projectKey=DevOps-AppGestionDesProjets \
                             -Dsonar.projectName=DevOps-AppGestionDesProjets \
@@ -49,3 +48,5 @@ curl -sS -u "\$SONAR_AUTH_TOKEN:" http://localhost:9000/api/authentication/valid
         }
     }
 }
+
+
