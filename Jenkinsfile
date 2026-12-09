@@ -20,7 +20,7 @@ pipeline {
 
                     withSonarQubeEnv('SonarQube') {
                         sh """
-                            export SONAR_TOKEN="\\$SONAR_AUTH_TOKEN"
+                            export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
 
                             ${scannerHome}/bin/sonar-scanner \
                             -Dsonar.projectKey=DevOps-AppGestionDesProjets \
